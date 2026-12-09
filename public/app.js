@@ -158,8 +158,13 @@ function updatePreview() {
       badge.className = 'badge warn';
     }
 
-    if (contrast?.warning) {
-      warn.textContent = contrast.warning;
+    const printWarnings = [];
+    if (contrast?.warning) printWarnings.push(contrast.warning);
+    if (opts.logoDataUri && opts.logoSizeRatio > 0.2 && text.length > 60) {
+      printWarnings.push('Dense URL + large logo (>20%) may fail on B&W paper prints. Aim for 16-18% logo or Print-Safe B&W.');
+    }
+    if (printWarnings.length) {
+      warn.textContent = printWarnings.join(' ');
       warn.classList.remove('hidden');
     } else {
       warn.classList.add('hidden');
@@ -226,6 +231,8 @@ function applyTheme(opts) {
   if (opts.useGradient !== undefined) $('#opt-grad').checked = opts.useGradient;
   if (opts.dotStyle) $('#opt-dot').value = opts.dotStyle;
   if (opts.eyeStyle) $('#opt-eye').value = opts.eyeStyle;
+  if (opts.errorCorrectionLevel) $('#opt-ecl').value = opts.errorCorrectionLevel;
+  if (opts.eyeColor === '') $('#opt-eye-custom').checked = false;
   if (opts.frameStyle) $('#opt-frame').value = opts.frameStyle;
   if (opts.frameColor) $('#opt-frame-color').value = opts.frameColor;
   if (opts.frameText) $('#opt-frame-text').value = opts.frameText;
@@ -280,6 +287,7 @@ function init() {
     const reader = new FileReader();
     reader.onload = () => {
       state.customLogoDataUri = reader.result;
+      $('#opt-ecl').value = 'H';
       $('#clear-logo-btn').classList.remove('hidden');
       debouncedPreview();
     };
@@ -320,6 +328,7 @@ function init() {
   $$('.theme-chip[data-theme]').forEach((chip) => {
     chip.addEventListener('click', () => {
       const themes = {
+        print: { fgColor: '#000000', bgColor: '#ffffff', useGradient: false, dotStyle: 'square', eyeStyle: 'square', eyeColor: '', errorCorrectionLevel: 'H', frameStyle: 'none' },
         ink: { fgColor: '#1c1917', bgColor: '#ffffff', useGradient: false, dotStyle: 'square', eyeStyle: 'square', frameStyle: 'none' },
         forest: { fgColor: '#0f4c45', fgColor2: '#0d9488', useGradient: true, dotStyle: 'rounded', eyeStyle: 'rounded', frameStyle: 'banner-bottom', frameColor: '#0f4c45', frameText: 'SCAN ME' },
         amber: { fgColor: '#1c1917', fgColor2: '#c2410c', useGradient: true, dotStyle: 'dots', eyeStyle: 'circle', frameStyle: 'polaroid', frameColor: '#c2410c', frameText: 'EXPLORE' },

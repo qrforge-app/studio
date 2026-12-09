@@ -101,10 +101,10 @@
 
     const {
       errorCorrectionLevel = 'H',
-      margin = 2,
+      margin = 4,
       dotStyle = 'square',
       eyeStyle = 'square',
-      fgColor = '#0f172a',
+      fgColor = '#000000',
       fgColor2 = '#2563eb',
       useGradient = false,
       gradientAngle = 45,
@@ -118,7 +118,10 @@
       frameColor = '#0f172a',
     } = options;
 
-    const ecl = ['L', 'M', 'Q', 'H'].includes(errorCorrectionLevel) ? errorCorrectionLevel : 'H';
+    // Enforce H (30%) error correction whenever a logo is embedded
+    const ecl = logoDataUri
+      ? 'H'
+      : (['L', 'M', 'Q', 'H'].includes(errorCorrectionLevel) ? errorCorrectionLevel : 'H');
     const qr = global.qrcode(0, ecl);
     qr.addData(String(text));
     qr.make();
@@ -147,11 +150,63 @@
       dotFill = 'url(#qrGrad)';
     }
 
+    // Compute module-aligned logo cutout box before rendering dots so no modules are half-sliced
+    let logoLayer = '';
+    let cutout = null;
+    if (logoDataUri) {
+      const ratio = Math.min(0.28, Math.max(0.12, Number(logoSizeRatio) || 0.22));
+      const boxModules = Math.max(3, Math.round(moduleCount * ratio) | 1); // odd count centers cleanly
+      const padModules = 1;
+      const totalBox = boxModules + padModules * 2;
+      const centerStart = Math.floor((moduleCount - totalBox) / 2);
+      const edgeStart = 2;
+      const farEnd = moduleCount - totalBox - 2;
+
+      const modPositions = {
+        center: [centerStart, centerStart],
+        'top-center': [centerStart, edgeStart],
+        'bottom-center': [centerStart, farEnd],
+        'left-center': [edgeStart, centerStart],
+        'right-center': [farEnd, centerStart],
+        'bottom-right': [farEnd, farEnd],
+      };
+      const [modX, modY] = modPositions[logoPosition] || modPositions.center;
+      cutout = {
+        colMin: modX,
+        colMax: modX + totalBox - 1,
+        rowMin: modY,
+        rowMax: modY + totalBox - 1,
+      };
+
+      const bgX = margin + modX;
+      const bgY = margin + modY;
+      const bgBox = totalBox;
+      const logoX = bgX + padModules;
+      const logoY = bgY + padModules;
+      const logoBox = boxModules;
+      const radius = 0.5;
+      const safeLogoBg = safeBg === 'none' ? '#ffffff' : safeBg;
+
+      logoLayer = [
+        `<rect x="${bgX}" y="${bgY}" width="${bgBox}" height="${bgBox}" rx="${radius}" ry="${radius}" fill="${safeLogoBg}"/>`,
+        `<image x="${logoX}" y="${logoY}" width="${logoBox}" height="${logoBox}" href="${escapeXml(logoDataUri)}" preserveAspectRatio="xMidYMid meet"/>`,
+      ].join('');
+    }
+
     const dots = [];
     for (let r = 0; r < moduleCount; r++) {
       for (let c = 0; c < moduleCount; c++) {
         if (!qr.isDark(r, c)) continue;
         if (isInFinderPattern(r, c, moduleCount)) continue;
+        if (
+          cutout &&
+          r >= cutout.rowMin &&
+          r <= cutout.rowMax &&
+          c >= cutout.colMin &&
+          c <= cutout.colMax
+        ) {
+          continue;
+        }
         dots.push(renderDot(c + margin, r + margin, dotStyle));
       }
     }
@@ -161,35 +216,6 @@
       renderFinderEye(margin + moduleCount - 7, margin, eyeStyle, eyeColor ? safeEye : dotFill),
       renderFinderEye(margin, margin + moduleCount - 7, eyeStyle, eyeColor ? safeEye : dotFill),
     ].join('');
-
-    let logoLayer = '';
-    if (logoDataUri) {
-      const ratio = Math.min(0.28, Math.max(0.12, Number(logoSizeRatio) || 0.22));
-      const logoBox = qrSize * ratio;
-      const pad = qrSize * 0.02;
-      const bgBox = logoBox + pad * 2;
-      const edgeOffset = margin + qrSize * 0.04;
-      const centerPos = (qrSize - bgBox) / 2;
-
-      const positions = {
-        center: [centerPos, centerPos],
-        'top-center': [centerPos, edgeOffset],
-        'bottom-center': [centerPos, qrSize - bgBox - edgeOffset],
-        'left-center': [edgeOffset, centerPos],
-        'right-center': [qrSize - bgBox - edgeOffset, centerPos],
-        'bottom-right': [qrSize - bgBox - edgeOffset, qrSize - bgBox - edgeOffset],
-      };
-      const [bgX, bgY] = positions[logoPosition] || positions.center;
-      const logoX = bgX + pad;
-      const logoY = bgY + pad;
-      const radius = qrSize * 0.025;
-      const safeLogoBg = safeBg === 'none' ? '#ffffff' : safeBg;
-
-      logoLayer = [
-        `<rect x="${bgX}" y="${bgY}" width="${bgBox}" height="${bgBox}" rx="${radius}" ry="${radius}" fill="${safeLogoBg}"/>`,
-        `<image x="${logoX}" y="${logoY}" width="${logoBox}" height="${logoBox}" href="${escapeXml(logoDataUri)}" preserveAspectRatio="xMidYMid meet"/>`,
-      ].join('');
-    }
 
     const innerQr = [
       safeBg !== 'none' ? `<rect width="${qrSize}" height="${qrSize}" fill="${safeBg}"/>` : '',
