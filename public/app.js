@@ -176,6 +176,12 @@ function updatePreview() {
 
 const debouncedPreview = debounce(updatePreview, 160);
 
+function trackEvent(name, params = {}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, params);
+  }
+}
+
 function triggerBlobDownload(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -194,16 +200,37 @@ async function downloadFormat(format) {
     if (format === 'svg') {
       const svg = window.QrClient.renderQrSvg(text, opts);
       triggerBlobDownload(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'qr-code.svg');
+      trackEvent('qr_export', {
+        format: 'svg',
+        qr_type: state.type,
+        has_logo: Boolean(state.customLogoDataUri),
+        dot_style: opts.dotStyle,
+        frame_style: opts.frameStyle,
+      });
       return;
     }
     if (format === 'png' || format === 'jpg') {
       const blob = await window.QrClient.renderQrRasterBlob(text, opts, format);
       triggerBlobDownload(blob, `qr-code.${format}`);
+      trackEvent('qr_export', {
+        format,
+        qr_type: state.type,
+        has_logo: Boolean(state.customLogoDataUri),
+        dot_style: opts.dotStyle,
+        frame_style: opts.frameStyle,
+      });
       return;
     }
     if (format === 'pdf') {
       const blob = await window.QrClient.renderQrPdfBlob(text, { ...opts, title: 'QR Code' });
       triggerBlobDownload(blob, 'qr-code.pdf');
+      trackEvent('qr_export', {
+        format: 'pdf',
+        qr_type: state.type,
+        has_logo: Boolean(state.customLogoDataUri),
+        dot_style: opts.dotStyle,
+        frame_style: opts.frameStyle,
+      });
     }
   } catch (err) {
     alert(err.message || 'Export failed');
@@ -320,6 +347,7 @@ function init() {
   $('#copy-svg-btn').addEventListener('click', async () => {
     if (!state.lastSvg) return;
     await navigator.clipboard.writeText(state.lastSvg);
+    trackEvent('qr_export', { format: 'copy_svg', qr_type: state.type });
     $('#copy-svg-btn').textContent = 'Copied!';
     setTimeout(() => { $('#copy-svg-btn').textContent = 'Copy SVG'; }, 1500);
   });
@@ -384,6 +412,9 @@ function init() {
         triggerBlobDownload(blob, `${label.replace(/[^a-z0-9_-]/gi, '_')}.png`);
       });
       grid.appendChild(card);
+    }
+    if (lines.length) {
+      trackEvent('qr_batch_generate', { count: lines.length });
     }
   });
 
