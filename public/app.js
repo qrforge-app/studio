@@ -266,8 +266,35 @@ function applyTheme(opts) {
   debouncedPreview();
 }
 
+function activateType(type) {
+  const pill = $(`.type-pill[data-type="${type}"]`);
+  const form = $(`.type-form[data-form="${type}"]`);
+  if (!pill || !form) return;
+  $$('.type-pill').forEach((p) => p.classList.remove('active'));
+  $$('.type-form').forEach((f) => f.classList.remove('active'));
+  pill.classList.add('active');
+  form.classList.add('active');
+  state.type = type;
+}
+
+function activateView(view) {
+  const tab = $(`.nav-tab[data-view="${view}"]`);
+  const section = $(`#view-${view}`);
+  if (!tab || !section) return;
+  $$('.nav-tab').forEach((b) => b.classList.remove('active'));
+  $$('.view').forEach((v) => v.classList.remove('active'));
+  tab.classList.add('active');
+  section.classList.add('active');
+}
+
 function init() {
   $('#url-target').value = 'https://example.com';
+
+  const params = new URLSearchParams(window.location.search);
+  const initialType = params.get('type') || document.body.dataset.defaultType || 'url';
+  const initialView = params.get('view') || document.body.dataset.defaultView || 'studio';
+  activateType(initialType);
+  activateView(initialView);
 
   // Phone mockup preview toggle
   $('#phone-toggle-btn').addEventListener('click', () => {
@@ -278,21 +305,14 @@ function init() {
   // Top nav
   $$('.nav-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      $$('.nav-tab').forEach((b) => b.classList.remove('active'));
-      $$('.view').forEach((v) => v.classList.remove('active'));
-      btn.classList.add('active');
-      $(`#view-${btn.dataset.view}`).classList.add('active');
+      activateView(btn.dataset.view);
     });
   });
 
   // QR Type pills
   $$('.type-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
-      $$('.type-pill').forEach((p) => p.classList.remove('active'));
-      $$('.type-form').forEach((f) => f.classList.remove('active'));
-      pill.classList.add('active');
-      state.type = pill.dataset.type;
-      $(`.type-form[data-form="${state.type}"]`).classList.add('active');
+      activateType(pill.dataset.type);
       debouncedPreview();
     });
   });

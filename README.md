@@ -1,6 +1,16 @@
-# QrForge — Self-Hosted QR Code Workbench
+# QrForge Studio — Open-Source Browser QR Studio & Self-Hosted Workbench
 
-A permanent, free, self-hosted Node.js web application and CLI tool for generating customizable static and dynamic QR codes with analytics, hosted Link-in-Bio pages, batch export, and a REST API.
+**[Launch Live Browser Studio → https://qrforge-app.github.io/studio/](https://qrforge-app.github.io/studio/)**
+
+QrForge Studio gives you two privacy-first ways to create permanent QR codes with zero watermarks or lock-in:
+
+1. **100% Client-Side Browser Studio (Live on GitHub Pages):** Encode URLs, WiFi credentials, vCards, UPI payments, and batch QR codes directly in your browser—your QR payloads never leave your device.
+   - [All-in-One QR Studio](https://qrforge-app.github.io/studio/)
+   - [WiFi QR Code Generator](https://qrforge-app.github.io/studio/wifi-qr-generator/)
+   - [UPI Payment QR Generator](https://qrforge-app.github.io/studio/upi-qr-generator/)
+   - [vCard Contact QR Generator](https://qrforge-app.github.io/studio/vcard-qr-generator/)
+   - [Batch QR Code Generator](https://qrforge-app.github.io/studio/batch-qr-generator/)
+2. **Self-Hosted Node.js Workbench (This Repo):** Run your own Express + SQLite server for dynamic short links (`/r/:slug`), scan analytics, hosted Link-in-Bio pages (`/p/:slug`), CLI file generation, and a REST API.
 
 ---
 

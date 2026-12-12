@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "generate": "node generate.js"
+    "generate": "node generate.js",
+    "build:pages": "node scripts/build-pages.js"
   },
   "keywords": [],
   "author": "",

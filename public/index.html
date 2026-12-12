@@ -3,36 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QrForge — Free Private QR Code Generator (SVG, PNG, PDF, Logo)</title>
-  <meta name="description" content="Create custom static QR codes for URLs, WiFi, vCard, UPI Pay, WhatsApp, Email, and Events 100% free in your browser. No sign-up, no tracking, export to SVG, PNG, JPG, or PDF with custom logos and frames." />
+  <title>QrForge Studio — Open-Source, Browser-Only QR Code Generator (SVG, PNG, PDF)</title>
+  <meta name="description" content="QrForge Studio is a free, open-source, browser-only QR code generator with live WCAG contrast checking. Create permanent static QR codes for URLs, WiFi, vCard, UPI Pay, WhatsApp, and Batch export in SVG, 4096px PNG, JPG, and PDF." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="rB4geNIa_qJA-PmiLGFafzE3VAQcoxKo1A6HX3nNQsQ" />
+  <meta name="theme-color" content="#0f4c45" />
   <link rel="canonical" href="https://qrforge-app.github.io/studio/" />
 
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="QrForge" />
-  <meta property="og:title" content="QrForge — Free Private QR Code Generator" />
-  <meta property="og:description" content="Generate custom QR codes with logos, gradients, and frames 100% in your browser. Export crisp SVG, PNG, JPG, and PDF for free with zero sign-up." />
-  <meta property="og:url" content="https://qrforge-app.github.io/studio/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="QrForge — Free Private QR Code Generator" />
-  <meta name="twitter:description" content="Free, browser-only QR code studio for URLs, WiFi, vCard, UPI, and Batch export (SVG, PNG, JPG, PDF)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QrForge Studio" />
+  <meta property="og:title" content="QrForge Studio — Open-Source, Browser-Only QR Code Generator" />
+  <meta property="og:description" content="Generate permanent custom QR codes with logos, frames, and live scannability contrast checks 100% in your browser. Export SVG, 4096px PNG, JPG, and PDF free." />
+  <meta property="og:url" content="https://qrforge-app.github.io/studio/" />
+  <meta property="og:image" content="https://qrforge-app.github.io/studio/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="QrForge Studio — Free, Privacy-First Browser QR Generator" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QrForge Studio — Open-Source, Browser-Only QR Code Generator" />
+  <meta name="twitter:description" content="Free, client-side QR studio for URLs, WiFi, vCard, UPI Pay, and Batch export (SVG, 4096px PNG, JPG, PDF) with live contrast checking." />
+  <meta name="twitter:image" content="https://qrforge-app.github.io/studio/og-image.png" />
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "QrForge",
+      "name": "QrForge Studio",
+      "alternateName": "QrForge",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (Web Browser)",
       "url": "https://qrforge-app.github.io/studio/",
-      "description": "Free, privacy-first static QR code generator running 100% in your browser. Supports URL, WiFi, vCard, UPI Pay, WhatsApp, Email, SMS, Event, Location, and Batch export in SVG, PNG, JPG, and PDF.",
+      "image": "https://qrforge-app.github.io/studio/og-image.png",
+      "isAccessibleForFree": true,
+      "description": "Free, open-source, browser-only static QR code studio with live WCAG contrast checking and a self-hosted Node.js workbench. Supports URL, WiFi, vCard, UPI Pay, WhatsApp, Email, SMS, Event, Location, and Batch export in SVG, PNG, JPG, and PDF.",
+      "featureList": [
+        "100% client-side QR payload encoding",
+        "Real-time WCAG scannability contrast checker",
+        "Vector SVG, 4096px PNG, JPG, and PDF exports",
+        "Custom logo placement, dot shapes, frames, and phone mockup preview",
+        "Batch QR generator and optional self-hosted dynamic QR server"
+      ],
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
       }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do QrForge Studio QR codes expire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Static QR codes generated in QrForge Studio encode your data directly into the QR pattern in your browser and work permanently without subscriptions or redirect servers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does QrForge Studio send my QR links, WiFi passwords, or UPI details to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. In the browser studio, all QR encoding, logo embedding, contrast checks, and PNG, SVG, JPG, or PDF exports run 100% client-side on your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is QrForge Studio free for commercial use and open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. QrForge Studio is free for personal and commercial print or digital use with no watermarks or sign-up, and you can also self-host the Node.js workbench for dynamic QR links and analytics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does QrForge Studio prevent unreadable QR codes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "QrForge Studio calculates the WCAG contrast ratio between foreground and background colors in real time and warns you when low contrast or oversized logos could break scanning in print."
+          }
+        }
+      ]
     }
   </script>
   <link rel="stylesheet" href="styles.css" />
@@ -45,7 +105,7 @@
     gtag('config', 'G-MFNMHLYRFE');
   </script>
 </head>
-<body>
+<body data-default-type="url" data-default-view="studio">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -58,8 +118,8 @@
           </svg>
         </span>
         <div>
-          <strong>QrForge</strong>
-          <span class="brand-sub">Free, Private, Browser-Only QR Studio</span>
+          <strong>QrForge Studio</strong>
+          <span class="brand-sub">Open-Source, Browser-Only QR Workbench</span>
         </div>
       </div>
       <nav class="nav-tabs" role="tablist">
@@ -70,6 +130,19 @@
   </header>
 
   <main class="container">
+    <section class="hero-strip" aria-label="QrForge Studio Overview">
+      <div>
+        <h1>QrForge Studio — Open-Source, Browser-Only QR Code Generator</h1>
+        <p class="hero-sub">Create permanent QR codes with custom logos, frames, and real-time scannability contrast checks. Your QR payloads never leave your device.</p>
+      </div>
+      <div class="hero-badges">
+        <span class="hero-pill">100% Client-Side</span>
+        <span class="hero-pill">SVG • 4096px PNG • PDF</span>
+        <span class="hero-pill">Live Contrast Check</span>
+        <a class="hero-pill" href="https://github.com/qrforge-app/studio" target="_blank" rel="noopener noreferrer">Self-Host / GitHub ↗</a>
+      </div>
+    </section>
+
     <!-- STUDIO VIEW -->
     <section id="view-studio" class="view active">
       <div class="studio-grid">
@@ -400,30 +473,40 @@
     </section>
 
     <!-- SEO & FAQ SECTION -->
-    <section class="panel prose" aria-label="About QrForge and Frequently Asked Questions" style="margin-top: 1.5rem;">
-      <h2>Free, Privacy-First QR Code Studio</h2>
+    <section class="panel prose" aria-label="About QrForge Studio and Frequently Asked Questions" style="margin-top: 1.5rem;">
+      <h2>Why QrForge Studio?</h2>
       <p>
-        <strong>QrForge</strong> generates permanent static QR codes 100% inside your browser—your links, WiFi passwords, contact cards, and UPI details never leave your device.
+        <strong>QrForge Studio</strong> is an open-source QR workbench that generates permanent static QR codes 100% inside your browser—your URLs, WiFi passwords, contact cards, and UPI payment details never leave your device. Need editable dynamic redirects or scan analytics? You can also <a href="https://github.com/qrforge-app/studio" target="_blank" rel="noopener noreferrer">self-host the full Node.js + SQLite server</a> on your own infrastructure.
       </p>
       <div class="grid-2">
         <div>
-          <h3>Supported QR Types</h3>
+          <h3>Supported QR Types &amp; Safeguards</h3>
           <ul>
-            <li><strong>URL &amp; UTM Builder:</strong> Website links with optional campaign tracking parameters.</li>
+            <li><strong>URL &amp; UTM Builder:</strong> Website links with optional campaign parameters.</li>
             <li><strong>WiFi QR:</strong> Share WPA/WPA2/WPA3 or open WiFi networks without typing passwords.</li>
             <li><strong>vCard &amp; Contact:</strong> Save name, phone, email, company, and website directly to contacts.</li>
             <li><strong>UPI Pay &amp; Messaging:</strong> Indian UPI payment QR codes, WhatsApp, Email, SMS, Calendar Events, and GPS Location.</li>
+            <li><strong>Live Contrast &amp; Phone Mockup:</strong> Real-time WCAG contrast warnings keep print exports scannable.</li>
           </ul>
         </div>
         <div>
           <h3>Frequently Asked Questions</h3>
           <ul>
-            <li><strong>Do these QR codes expire?</strong> No. Static QR codes encode your data directly and work forever.</li>
-            <li><strong>Is it free for commercial use?</strong> Yes—export high-resolution PNG (up to 4096 px), crisp vector SVG, JPG, or print-ready PDF at no cost.</li>
-            <li><strong>Can I add my brand logo?</strong> Yes, upload any SVG, PNG, or JPG logo, choose its position, and check scan contrast automatically.</li>
+            <li><strong>Do QrForge Studio QR codes expire?</strong> No. Static QR codes encode your data directly and work permanently with zero redirect servers.</li>
+            <li><strong>Does QrForge Studio send my QR data to a server?</strong> No. All encoding, logo placement, and PNG/SVG/JPG/PDF exports run client-side on your device.</li>
+            <li><strong>Is it free for commercial use?</strong> Yes—export high-resolution PNG (up to 4096 px), crisp vector SVG, JPG, or print-ready PDF with zero watermarks or sign-up.</li>
+            <li><strong>How does it prevent unreadable QR codes?</strong> Live WCAG contrast checking and logo-size warnings alert you before printing low-contrast designs.</li>
           </ul>
         </div>
       </div>
+      <nav class="tool-links" aria-label="Dedicated QrForge Studio Generators">
+        <a class="tool-link active" href="./">All-in-One QR Studio</a>
+        <a class="tool-link" href="wifi-qr-generator/">WiFi QR Generator</a>
+        <a class="tool-link" href="upi-qr-generator/">UPI Payment QR Generator</a>
+        <a class="tool-link" href="vcard-qr-generator/">vCard Contact QR Generator</a>
+        <a class="tool-link" href="batch-qr-generator/">Batch QR Generator</a>
+        <a class="tool-link" href="https://github.com/qrforge-app/studio" target="_blank" rel="noopener noreferrer">GitHub &amp; Self-Hosting ↗</a>
+      </nav>
     </section>
   </main>
 
